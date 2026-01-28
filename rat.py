@@ -59,6 +59,11 @@ async def on_message(message):
         await create_channel()
         await message.channel.send("Channel reset")
         return
+    
+    elif message.content == "--exit":
+        await client.close()
+        exit()
+        return
 
     if not channel or message.channel.id != channel.id:
         return
