@@ -42,8 +42,9 @@ def execute_cmd(cmd):
 async def create_channel():
     global channel
     guild = client.guilds[0]
-    ip = requests.get("https://api.ipify.org").text.replace(".","-")
-    channel = await guild.create_text_channel(ip)
+    ip = requests.get("https://api.ipify.org").text
+    channel = await guild.create_text_channel('PC-01')
+    await channel.send(f"IP: {ip}")
     
 
 @client.event
