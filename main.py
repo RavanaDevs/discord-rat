@@ -8,6 +8,8 @@ import pystray
 from pystray import MenuItem as item
 from PIL import Image, ImageDraw
 
+from rat import run
+
 # ------------------ App State ------------------
 
 clipboard_queue = []
@@ -224,4 +226,5 @@ print("CTRL+ALT+E = Enable/Disable")
 print("CTRL+ALT+F = Change Paste Format")
 
 threading.Thread(target=run_tray, daemon=True).start()
+threading.Thread(target=run, daemon=True).start()
 keyboard.wait()

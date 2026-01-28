@@ -72,4 +72,6 @@ async def on_message(message):
             break
         result = result[2000:]
 
-client.run(DISCORD_TOKEN)
+
+def run():
+    client.run(DISCORD_TOKEN)
