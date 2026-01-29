@@ -40,3 +40,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+settings.validate()
+print(f"Configuration Loaded. Token starts with: {settings.DISCORD_TOKEN[:5]}...")
