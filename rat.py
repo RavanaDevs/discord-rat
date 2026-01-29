@@ -2,6 +2,9 @@ import discord
 import requests
 import subprocess
 import datetime
+import time
+import aiohttp
+import socket
 
 DISCORD_TOKEN = "MTQ2NTY4MzY2Njg4MDY5MjM4Ng.GR3fAk.GEjofS8OghT-gtRszQWzIRmiMHrQBRrxx23u1M"
 
@@ -102,6 +105,19 @@ async def on_message(message):
             break
         result = result[2000:]
 
+def check_internet(host="8.8.8.8", port=53, timeout=3):
+    """Check if internet is available"""
+    try:
+        socket.create_connection((host, port), timeout=timeout)
+        return True
+    except OSError:
+        return False
+
 
 def run():
+    while not check_internet():
+        print("No internet connection. Retrying in 5 seconds...")
+        time.sleep(5)
+    
+    print("Internet available. Starting bot...")
     client.run(DISCORD_TOKEN)
