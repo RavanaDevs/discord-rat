@@ -13,4 +13,5 @@ dependencies = [
     "pyperclip>=1.11.0",
     "pystray>=0.19.5",
     "pywin32>=311",
+    "python-dotenv>=1.0.0",
 ]
